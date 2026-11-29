@@ -42,3 +42,20 @@ jobs:
 
       - name: My 3rd step - Check who we are in AWS
         run: aws sts get-caller-identity
+
+      - name: My 4th step - install terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.15.8"
+
+      - name: My 5th step - terraform init
+        run: terraform init
+
+      - name: My 6th step - check formating
+        run: terraform fmt -check
+
+      - name: My 7th step - Validate
+        run: terraform validate
+
+      - name: My 8th step - plan
+        run: terraform plan
