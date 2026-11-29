@@ -59,3 +59,11 @@ jobs:
 
       - name: My 8th step - plan
         run: terraform plan
+
+      - name: My 9th step - apply
+        if: inputs.action == 'apply'
+        run: terraform apply -auto-approve
+
+      - name: My 10th step - Destroy
+        if: inputs.action == 'destroy'
+        run: terraform destroy -auto-approve
