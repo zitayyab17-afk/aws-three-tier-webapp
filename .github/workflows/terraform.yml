@@ -1,0 +1,44 @@
+name: Terraform
+
+on:
+  push:
+  #Pipeline run when changes push to main Branch
+    branches:
+      - main
+
+    paths:
+      - 'terraform/**'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Terraform action to run'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps: #This step checkout the copy of my repository.
+      - name: My 1st step - checkout repository
+        uses: actions/checkout@v6
+
+      - name: My second step - log in to AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::292759875405:role/webapp-github-action
+          aws-region: eu-west-2
+
+      - name: My 3rd step - Check who we are in AWS
+        run: aws sts get-caller-identity
